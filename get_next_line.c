@@ -29,7 +29,7 @@ char	*ft_get_line(int fd, char *line)
 			free(buffer);
 			return (NULL);
 		}
-		buffer[read_bytes] = '\0';
+		buffer[read_bytes] = 0;
 		line = ft_strjoin(line, buffer);
 	}
 	free(buffer);
@@ -50,7 +50,7 @@ char	*new_line(char *line)
 		free(line);
 		return (NULL);
 	}
-	str = (char *)malloc(sizeof(char) * (ft_strlen(line) - i + 1));
+	str = (char *)malloc(sizeof(char) * (ft_strlen(line) - (i + 1)));
 	if (!str)
 		return (NULL);
 	i++;
@@ -70,13 +70,13 @@ char	*ft_get_next_line(char *line)
 	i = 0;
 	if (!line[i])
 		return (NULL);
-	while (line[i] && line[i] != '\n')
+	while (line[i] != 0 && line[i] != '\n')
 		i++;
-	str = (char *)malloc(i + 2);
+	str = (char *)malloc((i) + 2);
 	if (!str)
 		return (NULL);
 	i = 0;
-	while (line[i] && line[i] != '\n')
+	while (line[i] != 0 && line[i] != '\n')
 	{
 		str[i] = line[i];
 		i++;
@@ -86,7 +86,7 @@ char	*ft_get_next_line(char *line)
 		str[i] = line[i];
 		i++;
 	}
-	str[i] = '\0';
+	str[i] = 0;
 	return (str);
 }
 
@@ -98,7 +98,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = ft_get_line(fd, line);
-	if (!line)
+	if (line == NULL)
 		return (NULL);
 	next_line = ft_get_next_line(line);
 	line = new_line(line);
