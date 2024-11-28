@@ -102,5 +102,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	next_line = ft_get_next_line(line);
 	line = new_line(line);
+	if (!next_line[0])
+		free(next_line);
 	return (next_line);
 }
