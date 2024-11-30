@@ -12,7 +12,7 @@
 
 #include "get_next_line.h"
 
-char	*ft_get_line(int fd, char *line)
+static char	*ft_get_line(int fd, char *line)
 {
 	char	*buffer;
 	ssize_t	read_bytes;
@@ -36,7 +36,7 @@ char	*ft_get_line(int fd, char *line)
 	return (line);
 }
 
-char	*new_line(char *line)
+static char	*new_line(char *line)
 {
 	int		i;
 	int		j;
@@ -62,7 +62,7 @@ char	*new_line(char *line)
 	return (str);
 }
 
-char	*ft_get_next_line(char *line)
+static char	*ft_get_next_line(char *line)
 {
 	int		i;
 	char	*str;
