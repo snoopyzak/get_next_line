@@ -23,7 +23,7 @@
 # include <stdio.h>
 # include <unistd.h>
 
-char		get_next_line(int fd);
+char		*get_next_line(int fd);
 char		*ft_strjoin(char *line, char *buff);
 char		*ft_strchr(char *s, int c);
 size_t		ft_strlen(char *s);
