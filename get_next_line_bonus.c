@@ -6,13 +6,13 @@
 /*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/30 14:06:27 by zaakrab           #+#    #+#             */
-/*   Updated: 2024/11/30 14:06:29 by zaakrab          ###   ########.fr       */
+/*   Updated: 2024/11/30 17:36:54 by zaakrab          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*ft_get_line(int fd, char *line)
+char	*ft_get_line(int fd, char *line)
 {
 	char	*buffer;
 	ssize_t	read_bytes;
@@ -36,7 +36,7 @@ static char	*ft_get_line(int fd, char *line)
 	return (line);
 }
 
-static char	*new_line(char *line)
+char	*new_line(char *line)
 {
 	int		i;
 	int		j;
@@ -62,7 +62,7 @@ static char	*new_line(char *line)
 	return (str);
 }
 
-static char	*ft_get_next_line(char *line)
+char	*ft_get_next_line(char *line)
 {
 	int		i;
 	char	*str;
