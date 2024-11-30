@@ -50,7 +50,7 @@ static char	*new_line(char *line)
 		free(line);
 		return (NULL);
 	}
-	str = (char *)malloc(sizeof(char) * (ft_strlen(line) - (i + 1)));
+	str = (char *)malloc(sizeof(char) * ((ft_strlen(line) - i) + 1));
 	if (!str)
 		return (NULL);
 	i++;
