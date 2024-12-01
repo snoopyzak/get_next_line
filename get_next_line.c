@@ -12,7 +12,7 @@
 
 #include "get_next_line.h"
 
-char	*ft_get_line(int fd, char *line)
+char	*jib_line_hh(int fd, char *line)
 {
 	char	*buffer;
 	ssize_t	read_bytes;
@@ -36,7 +36,7 @@ char	*ft_get_line(int fd, char *line)
 	return (line);
 }
 
-char	*new_line(char *line)
+char	*li_morah(char *line)
 {
 	int		i;
 	int		j;
@@ -62,7 +62,7 @@ char	*new_line(char *line)
 	return (str);
 }
 
-char	*ft_get_next_line(char *line)
+char	*jib_line_mgad_hh(char *line)
 {
 	int		i;
 	char	*str;
@@ -97,10 +97,10 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || (size_t)BUFFER_SIZE <= 0)
 		return (NULL);
-	line = ft_get_line(fd, line);
+	line = jib_line_hh(fd, line);
 	if (line == NULL)
 		return (NULL);
-	next_line = ft_get_next_line(line);
-	line = new_line(line);
+	next_line = jib_line_mgad_hh(line);
+	line = li_morah(line);
 	return (next_line);
 }
