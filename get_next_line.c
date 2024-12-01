@@ -17,13 +17,13 @@ char	*ft_get_line(int fd, char *line)
 	char	*buffer;
 	ssize_t	read_bytes;
 
-	buffer = (char *)malloc(BUFFER_SIZE + 1);
+	buffer = (char *)malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
 	read_bytes = 1;
 	while (!ft_strchr(line, '\n') && read_bytes > 0)
 	{
-		read_bytes = read(fd, buffer, BUFFER_SIZE);
+		read_bytes = read(fd, buffer, (size_t)BUFFER_SIZE);
 		if (read_bytes == -1)
 		{
 			free(buffer);
@@ -95,7 +95,7 @@ char	*get_next_line(int fd)
 	static char			*line;
 	char				*next_line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || (size_t)BUFFER_SIZE <= 0)
 		return (NULL);
 	line = ft_get_line(fd, line);
 	if (line == NULL)
